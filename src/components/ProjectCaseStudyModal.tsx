@@ -112,6 +112,34 @@ export function ProjectCaseStudyModal({
           </ul>
         </div>
 
+        {/* Dimensioned Sculta CAD Engineering Blueprint (when available) */}
+        {project.blueprint && (
+          <div className="mt-4 rounded-xl border border-[#17221c]/12 bg-white p-4">
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="text-[11px] font-bold uppercase tracking-wider text-[#1f432f]">
+                CAD Engineering Blueprint (Sculta)
+              </h3>
+              <a
+                href={project.blueprint}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => soundEngine.playClick()}
+                className="text-[11px] font-semibold text-[#f57050] hover:underline"
+              >
+                Open SVG ↗
+              </a>
+            </div>
+            <div className="mt-2.5 overflow-hidden rounded-lg border border-[#17221c]/10 bg-[#fafaf8] p-2">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={project.blueprint}
+                alt={`${project.title} dimensioned CAD engineering blueprint`}
+                className="h-auto max-h-56 w-full object-contain"
+              />
+            </div>
+          </div>
+        )}
+
         {/* Full Stack Pills */}
         <div className="mt-4 flex flex-wrap gap-1.5">
           {project.stack.map((tech) => (

@@ -17,7 +17,7 @@ const indieFlower = Indie_Flower({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://itzdebjijttt.vercel.app"),
+  metadataBase: new URL("https://foilo-v3.vercel.app"),
   title: PROFILE.title,
   description:
     "Debjit Das — Undergraduate Research Fellow at SRMIST, NASA Space Apps 2026 Global Nominee, WebAssembly/Rust CFD & AI/ML Engineer.",

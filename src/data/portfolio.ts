@@ -58,6 +58,7 @@ export interface ProjectItem {
   github: string;
   live?: string;
   paper?: string;
+  blueprint?: string;
   caseStudy: {
     problem: string;
     architecture: string;
@@ -269,6 +270,7 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "Browser-based OpenFOAM-inspired CFD platform combining a WebAssembly FVM kernel (fvm_solver.wasm), Rust Rayon SIMD sidecar, and AI physics surrogate.",
     github: "https://github.com/rosdebbu/openn_fOam",
+    blueprint: "/blueprints/openzess-studio.svg",
     caseStudy: {
       problem:
         "Traditional OpenFOAM CFD workflows require heavy desktop installs, manual CLI meshing, and slow CPU-bound iteration loops inaccessible inside a browser.",
@@ -313,6 +315,7 @@ export const PROJECTS: ProjectItem[] = [
       "Dual-interface (terminal TUI + React 19 web) autonomous AI workspace & OpenClaw robotic grip control toolkit with Rust Axum sidecar and multi-agent debates.",
     github: "https://github.com/rosdebbu/openzess",
     live: "https://openzess-docs.vercel.app/",
+    blueprint: "/blueprints/openzess.svg",
     caseStudy: {
       problem:
         "Agent tooling is split between opaque terminal scripts and locked-down SaaS UIs, with poor observability into live tool runs, memory state, and hardware control.",
@@ -358,6 +361,7 @@ export const PROJECTS: ProjectItem[] = [
       "Low-cost ESP32 multi-sensor oceanographic IoT probe (temp, salinity, turbidity, mud resistivity) deployed across a 100 m Elliot's Beach transect.",
     github: "https://github.com/rosdebbu/shoresense",
     live: "https://shoresense-data.vercel.app",
+    blueprint: "/blueprints/shoresense.svg",
     caseStudy: {
       problem:
         "Coastal zone classification typically relies on expensive oceanographic sondes or noisy single-sensor readings that fail to separate transitional beach zones.",
