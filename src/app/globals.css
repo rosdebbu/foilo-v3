@@ -1,0 +1,207 @@
+@import "tailwindcss";
+
+:root {
+  --color-mat: #1f432f;
+  --color-mat-deep: #0f301f;
+  --color-grid-minor: rgba(58, 84, 69, 0.35);
+  --color-grid-major: rgba(210, 213, 116, 0.2);
+  --color-mat-guide: #d2d574;
+  --color-on-mat: #e8e5d6;
+  --color-heading-on-mat: #f4f2ea;
+  --color-accent: #f57050;
+  --color-accent-hover: #d95737;
+  --color-accent-on-mat: #ff8b6d;
+  --color-paper: #f4f2ea;
+  --color-paper-muted: #ebe8df;
+  --color-ink: #17221c;
+  --color-ink-muted: #54615a;
+  --color-ink-subtle: #7c8a82;
+  --color-link-squiggle: #d0a88d;
+  --color-link-squiggle-on-mat: #e4c4aa;
+  --note-fold-size: 1.5rem;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-hand: var(--font-indie-flower), "Indie Flower", cursive;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-mat-deep);
+  color: var(--color-on-mat);
+}
+
+body {
+  background-color: var(--color-mat);
+  color: var(--color-on-mat);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Architectural cutting-mat background grid */
+.cutting-mat-bg {
+  background-color: var(--color-mat);
+  background-image:
+    radial-gradient(ellipse 90% 60% at 50% 0%, rgba(44, 92, 65, 0.35), transparent 70%),
+    radial-gradient(ellipse 100% 80% at 50% 100%, rgba(15, 48, 31, 0.72), transparent 65%),
+    linear-gradient(to right, var(--color-grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-grid-major) 1px, transparent 1px),
+    linear-gradient(to right, var(--color-grid-minor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-grid-minor) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    100% 100%,
+    120px 120px,
+    120px 120px,
+    24px 24px,
+    24px 24px;
+  background-position: center top;
+}
+
+.text-shadow-on-mat {
+  text-shadow: 0 2px 10px rgba(9, 26, 17, 0.45);
+}
+
+/* Wavy hand-drawn link underline */
+.link-squiggle {
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: var(--color-link-squiggle);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+}
+
+.link-squiggle:hover {
+  text-decoration-color: var(--color-accent);
+}
+
+.link-squiggle-on-mat {
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: var(--color-link-squiggle-on-mat);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+}
+
+.link-squiggle-on-mat:hover {
+  text-decoration-color: var(--color-accent-on-mat);
+}
+
+/* Pale-yellow lined sticky note for Hero Bio */
+.lined-sticky-note {
+  position: relative;
+  background-color: #fbf3c6;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 27px,
+    rgba(196, 172, 108, 0.28) 27px,
+    rgba(196, 172, 108, 0.28) 28px
+  );
+  background-position: 0 18px;
+  border-radius: 0.375rem;
+  border-bottom-right-radius: 0;
+  box-shadow:
+    0 12px 28px -8px rgba(9, 26, 17, 0.42),
+    0 2px 6px rgba(9, 26, 17, 0.22);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--note-fold-size)),
+    calc(100% - var(--note-fold-size)) 100%,
+    0 100%
+  );
+}
+
+.lined-sticky-note::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: var(--note-fold-size);
+  height: var(--note-fold-size);
+  background: linear-gradient(
+    135deg,
+    rgba(165, 138, 66, 0.32) 0%,
+    rgba(244, 232, 168, 0.9) 48%,
+    transparent 50%
+  );
+  pointer-events: none;
+}
+
+/* Realistic translucent masking tape strip */
+.masking-tape {
+  position: absolute;
+  width: 74px;
+  height: 22px;
+  background: linear-gradient(
+    180deg,
+    rgba(248, 243, 224, 0.72) 0%,
+    rgba(235, 227, 198, 0.58) 100%
+  );
+  border-left: 1px dashed rgba(255, 255, 255, 0.45);
+  border-right: 1px dashed rgba(255, 255, 255, 0.45);
+  box-shadow: 0 2px 5px rgba(9, 26, 17, 0.16);
+  backdrop-filter: blur(1px);
+  pointer-events: none;
+  z-index: 15;
+}
+
+/* Realistic 3D coral-orange pushpin */
+.pushpin {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 32% 30%, #ffa389 0%, #f57050 48%, #bd4023 100%);
+  box-shadow:
+    0 6px 10px rgba(9, 26, 17, 0.42),
+    inset 0 2px 3px rgba(255, 255, 255, 0.55),
+    inset 0 -2px 4px rgba(120, 30, 12, 0.45);
+  z-index: 20;
+  pointer-events: none;
+}
+
+.pushpin::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+/* Paper card shadow on dark cutting mat */
+.paper-sheet {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  box-shadow:
+    0 18px 36px -14px rgba(9, 26, 17, 0.5),
+    0 4px 12px -2px rgba(9, 26, 17, 0.25);
+}
+
+/* Die-cut vinyl sticker crisp white border + drop shadow */
+.die-cut-sticker {
+  filter: drop-shadow(0 0 0 #ffffff)
+    drop-shadow(2px 0 0 #ffffff)
+    drop-shadow(-2px 0 0 #ffffff)
+    drop-shadow(0 2px 0 #ffffff)
+    drop-shadow(0 -2px 0 #ffffff)
+    drop-shadow(0 8px 12px rgba(9, 26, 17, 0.42));
+}
+
+.die-cut-sticker-dragging {
+  filter: drop-shadow(2px 0 0 #ffffff)
+    drop-shadow(-2px 0 0 #ffffff)
+    drop-shadow(0 2px 0 #ffffff)
+    drop-shadow(0 -2px 0 #ffffff)
+    drop-shadow(0 16px 24px rgba(9, 26, 17, 0.55));
+}
